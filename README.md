@@ -72,7 +72,148 @@ Making weather information more actionable and user-friendly.
 - Git & GitHub
 - npm / Bun
 
+## ☁️ Deploying to Cloudflare Pages
 
+This application is deployed using **Cloudflare Pages** for fast, secure, and scalable hosting.
+
+### Prerequisites
+
+- GitHub account
+- Cloudflare account
+- Project pushed to a GitHub repository
+
+### Deployment Steps
+
+#### 1. Push Project to GitHub
+
+```bash
+git add .
+git commit -m "Initial Commit"
+git push origin main
+```
+
+#### 2. Create a Cloudflare Pages Project
+
+1. Login to https://dash.cloudflare.com
+2. Navigate to **Workers & Pages**.
+3. Click **Create Application**.
+4. Select **Pages**.
+5. Choose **Connect to Git**.
+6. Authorize GitHub access if prompted.
+7. Select the repository:
+   ```
+   Weather-Intelligence-Application
+   ```
+
+#### 3. Configure Build Settings
+
+Use the following settings:
+
+```text
+Framework Preset: Vite
+Build Command: npm run build
+Build Output Directory: dist
+Root Directory: /
+Node Version: 18 or later
+```
+
+
+#### 5. Deploy
+
+Click **Save and Deploy**.
+
+Cloudflare will:
+
+- Install project dependencies
+- Run the build process
+- Generate production assets
+- Publish the site automatically
+
+After deployment, Cloudflare provides a URL similar to:
+
+```text
+https://your-project.pages.dev
+```
+
+### Continuous Deployment
+
+Cloudflare Pages supports automatic deployments.
+
+Whenever changes are pushed to the main branch:
+
+```bash
+git add .
+git commit -m "Updated application"
+git push origin main
+```
+
+Cloudflare automatically rebuilds and redeploys the latest version without any manual intervention.
+
+### Live Demo
+
+🔗 Production URL:
+
+https://weather-intelligence-application-6kg.pages.dev/
+
+### Troubleshooting
+
+#### Build Fails
+
+Ensure dependencies are installed correctly:
+
+```bash
+npm install
+```
+
+Verify the project builds locally:
+
+```bash
+npm run build
+```
+
+
+#### Blank Page After Deployment
+
+Check:
+
+```text
+Build Output Directory = dist
+Framework Preset = Vite
+```
+
+And verify there are no console errors in the browser developer tools.
+
+### Deployment Architecture
+
+```text
+GitHub Repository
+        │
+        ▼
+Cloudflare Pages Build
+        │
+        ▼
+Vite Production Build
+        │
+        ▼
+Cloudflare Global CDN
+        │
+        ▼
+End Users
+```
+
+### Benefits of Cloudflare Pages
+
+✅ Global CDN delivery
+
+✅ Automatic HTTPS
+
+✅ GitHub integration
+
+✅ Continuous deployment
+
+✅ Free hosting for personal projects
+
+✅ Fast build and deployment pipeline
 
 
 ## 📖 How to Use
